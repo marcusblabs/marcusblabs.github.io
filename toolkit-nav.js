@@ -44,11 +44,11 @@
     '#bt-nav{position:sticky;top:10px;z-index:99999;display:flex;justify-content:center;padding:0 12px;margin:0 0 6px;font-family:"Satoshi",-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;}' +
     '#bt-nav .bt-bar{display:flex;align-items:center;gap:4px;flex-wrap:wrap;background:rgba(54,60,69,.92);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:6px 10px;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:100%;}' +
     '#bt-nav .bt-brand{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 4px;margin-right:2px;text-decoration:none;border-right:1px solid rgba(255,255,255,.1);}' +
-    '#bt-nav .bt-logo{display:flex;flex-direction:column;gap:2px;}' +
-    '#bt-nav .bt-logo i{display:block;height:4px;border-radius:2px;}' +
-    '#bt-nav .bt-logo i:nth-child(1){width:16px;background:#7f6ae8;}' +
-    '#bt-nav .bt-logo i:nth-child(2){width:12px;background:#b3aef5;}' +
-    '#bt-nav .bt-logo i:nth-child(3){width:8px;background:#63f2be;}' +
+    '#bt-nav .bt-logo{display:flex;flex-direction:column;align-items:center;gap:1.5px;}' +
+    '#bt-nav .bt-logo i{display:block;height:3.5px;border-radius:1.75px;background:rgba(255,255,255,.95);}' +
+    '#bt-nav .bt-logo i:nth-child(1){width:8px;}' +
+    '#bt-nav .bt-logo i:nth-child(2){width:13px;}' +
+    '#bt-nav .bt-logo i:nth-child(3){width:18px;}' +
     '#bt-nav .bt-name{color:rgba(255,255,255,.92);font-size:13px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;}' +
     '#bt-nav a.bt-item,#bt-nav button.bt-item{display:inline-flex;align-items:center;gap:6px;color:#c2cbd8;font-size:12.5px;font-weight:500;text-decoration:none;padding:6px 11px;border-radius:9px;border:none;background:transparent;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background .12s,color .12s;}' +
     '#bt-nav a.bt-item:hover,#bt-nav button.bt-item:hover{background:rgba(255,255,255,.07);color:#fff;}' +
@@ -66,6 +66,22 @@
   style.id = 'bt-nav-css';
   style.textContent = css;
   document.head.appendChild(style);
+
+  /* Balancer-mark favicon for any page that doesn't define its own. */
+  if (!document.querySelector('link[rel~="icon"]')) {
+    var fav = document.createElement('link');
+    fav.rel = 'icon';
+    fav.type = 'image/svg+xml';
+    fav.href = 'data:image/svg+xml,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">' +
+      '<rect width="32" height="32" rx="7" fill="#383e47"/>' +
+      '<rect x="11.5" y="8" width="9" height="4" rx="2" fill="#fff"/>' +
+      '<rect x="8.5" y="14" width="15" height="4" rx="2" fill="#fff"/>' +
+      '<rect x="5.5" y="20" width="21" height="4" rx="2" fill="#fff"/>' +
+      '</svg>'
+    );
+    document.head.appendChild(fav);
+  }
 
   var nav = document.createElement('nav');
   nav.id = 'bt-nav';
