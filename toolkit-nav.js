@@ -12,6 +12,7 @@
     bars: '<path d="M5 19V12"/><path d="M10 19V7"/><path d="M15 19v-9"/><path d="M20 19V5"/>',
     wallet: '<rect x="4" y="7" width="16" height="12" rx="2"/><path d="M4 10h16"/><circle cx="16.5" cy="14.5" r=".8" fill="currentColor"/>',
     layers: '<path d="m12 4 8 4-8 4-8-4 8-4z"/><path d="m4 12 8 4 8-4"/><path d="m4 16 8 4 8-4"/>',
+    pulse: '<path d="M3 12h4l2.5-6 4 13 2.5-7H21"/>',
     chev: '<path d="m8 10 4 4 4-4"/>'
   };
   function icon(name, size) {
@@ -21,6 +22,7 @@
   var ITEMS = [
     { label: 'Home', href: '/', icon: 'home' },
     { label: 'LVR Bot', href: '/lvr-surplus-dashboard/', icon: 'robot' },
+    { label: 'Markout', href: '/balancer-markout/', icon: 'pulse' },
     { label: 'Pools', href: '/balancer-pool-explorer/', icon: 'droplet' },
     { label: 'Volume', href: '/balancer-token-volume-explorer/', icon: 'bars' },
     { label: 'Portfolio', href: '/balancer-portfolio-viewer/', icon: 'wallet' },
